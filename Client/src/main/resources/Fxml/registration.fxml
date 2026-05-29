@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="425.0" prefWidth="608.0" stylesheets="@../Styles/login.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.courcach.corsewww.Controllers.RegistrationController">
+
+    <!-- Левая часть: логотип -->
+    <VBox layoutX="0.0" prefHeight="400.0" prefWidth="185.0" styleClass="airport-logo-container" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <ImageView fitHeight="271.0" fitWidth="173.0" pickOnBounds="true" preserveRatio="true">
+            <Image url="@../Images/airport_logo.png" />
+        </ImageView>
+    </VBox>
+
+    <!-- Фоновое изображение -->
+    <ImageView fitHeight="425.0" fitWidth="424.0" layoutX="184.0" pickOnBounds="true">
+        <Image url="@../Images/airport_background.jpg" />
+    </ImageView>
+
+    <!-- Правая часть: форма регистрации -->
+    <VBox layoutX="184.0" layoutY="7.0" prefHeight="400.0" prefWidth="414.0" styleClass="airport-right-container" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="184.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <!-- Панель вкладок с кнопками -->
+        <Pane prefHeight="42.0" prefWidth="414.0" styleClass="airport-tab-container">
+            <children>
+                <!-- Панель уведомлений -->
+                <StackPane fx:id="notificationPane" layoutX="52.0" layoutY="-3.0" mouseTransparent="true" prefHeight="48.0" prefWidth="320.0" styleClass="airport-notification" />
+            </children>
+        </Pane>
+
+        <!-- Форма регистрации -->
+        <Pane prefHeight="345.0" prefWidth="414.0" styleClass="airport-form-container">
+            <Text fill="#003366" layoutX="144.0" layoutY="35.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Registration">
+                <font>
+                    <Font name="Arial" size="23.0" />
+                </font>
+            </Text>
+
+            <Text fill="#003366" layoutX="35.0" layoutY="79.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Email">
+                <font>
+                    <Font name="Arial" size="16.0" />
+                </font>
+            </Text>
+            <TextField fx:id="emailField" layoutX="112.0" layoutY="58.0" prefHeight="30.0" prefWidth="200.0" promptText="Введите почту" styleClass="airport-input-field" />
+
+            <Text fill="#003366" layoutX="40.0" layoutY="126.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Имя">
+                <font>
+                    <Font name="Arial" size="16.0" />
+                </font>
+            </Text>
+            <TextField fx:id="nameField" layoutX="112.0" layoutY="105.0" prefHeight="30.0" prefWidth="200.0" promptText="Введите имя" styleClass="airport-input-field" />
+
+            <Text fill="#003366" layoutX="22.0" layoutY="178.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Фамилия">
+                <font>
+                    <Font name="Arial" size="16.0" />
+                </font>
+            </Text>
+            <TextField fx:id="surnameField" layoutX="112.0" layoutY="157.0" prefHeight="30.0" prefWidth="200.0" promptText="Введите фамилию" styleClass="airport-input-field" />
+
+            <Text fill="#003366" layoutX="34.0" layoutY="228.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Логин">
+                <font>
+                    <Font name="Arial" size="16.0" />
+                </font>
+            </Text>
+            <TextField fx:id="loginField" layoutX="112.0" layoutY="207.0" prefHeight="30.0" prefWidth="200.0" promptText="Введите логин" styleClass="airport-input-field" />
+
+            <Text fill="#003366" layoutX="28.0" layoutY="273.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Пароль">
+                <font>
+                    <Font name="Arial" size="16.0" />
+                </font>
+            </Text>
+            <PasswordField fx:id="passwordField" layoutX="112.0" layoutY="252.0" prefHeight="30.0" prefWidth="200.0" promptText="Введите пароль" styleClass="airport-input-field" />
+
+            <Button fx:id="registrationBut" layoutX="138.0" layoutY="295.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="147.0" styleClass="airport-submit-button" text="Registr" />
+        </Pane>
+
+         <HBox alignment="CENTER" prefHeight="42.0" prefWidth="381.0" spacing="20.0">
+             <Button fx:id="signInBut" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" styleClass="airport-tab-button" text="Sign In" />
+             <Button fx:id="signUpBut" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" styleClass="airport-tab-button active" text="Sign Up" />
+         </HBox>
+    </VBox>
+</AnchorPane>

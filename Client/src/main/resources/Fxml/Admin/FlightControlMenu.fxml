@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane prefHeight="800.0" prefWidth="1200.0" style="-fx-background-color: linear-gradient(to bottom, #E6F7FF, #B3E0FF);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.courcach.corsewww.Controllers.Admin.FlightsControlMenuController">
+
+    <!-- Верхняя панель -->
+    <Rectangle fill="linear-gradient(to right, #005B96, #003366)" height="60" layoutX="0" layoutY="0" width="1200" />
+
+    <!-- Кнопка назад -->
+    <Button fx:id="handleBackButton" layoutX="20" layoutY="10" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" text="◀ НАЗАД" />
+
+
+    <!-- Заголовок -->
+    <Label layoutX="500" layoutY="15" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;" text="УПРАВЛЕНИЕ РЕЙСАМИ" />
+
+    <!-- Основная панель -->
+    <VBox layoutX="50" layoutY="80" prefWidth="1100" spacing="20">
+
+        <!-- Панель поиска и фильтров -->
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <TextField fx:id="searchField" prefWidth="300" promptText="Поиск по номеру рейса" style="-fx-background-radius: 5; -fx-border-color: #005B96; -fx-border-radius: 5;" />
+
+            <DatePicker fx:id="dateFilter" promptText="Фильтр по дате" style="-fx-background-radius: 5;" />
+
+            <ComboBox fx:id="statusFilter" prefWidth="150" promptText="Статус рейса" style="-fx-background-radius: 5;">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Все" />
+                        <String fx:value="По расписанию" />
+                        <String fx:value="Задержан" />
+                        <String fx:value="Отменен" />
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <Button fx:id="handleSearch" style="-fx-background-color: #005B96; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="НАЙТИ" />
+        </HBox>
+
+        <!-- Таблица рейсов -->
+        <TableView fx:id="flightsTable" prefHeight="541.0" prefWidth="1100" style="-fx-background-color: white; -fx-border-color: #005B96; -fx-border-width: 2; -fx-border-radius: 5;">
+            <columns>
+                <TableColumn fx:id="flightNumberColumn" prefWidth="120" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;" text="НОМЕР РЕЙСА" />
+                <TableColumn fx:id="departureColumn" prefWidth="150" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;" text="ОТПРАВЛЕНИЕ" />
+                <TableColumn fx:id="arrivalColumn" prefWidth="150" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;" text="ПРИБЫТИЕ" />
+                <TableColumn fx:id="fromColumn" prefWidth="180" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;" text="ОТКУДА" />
+                <TableColumn fx:id="toColumn" prefWidth="180" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;" text="КУДА" />
+                <TableColumn fx:id="statusColumn" prefWidth="120" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;" text="СТАТУС" />
+                <TableColumn fx:id="airlineColumn" prefWidth="195.20025634765625" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;" text="АВИАКОМПАНИЯ" />
+            </columns>
+        </TableView>
+
+        <!-- Панель управления -->
+        <HBox alignment="CENTER" prefHeight="47.0" prefWidth="1106.0" spacing="60.0">
+            <Button fx:id="handleAddFlight" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-pref-width: 150;" text="ДОБАВИТЬ РЕЙС" />
+
+            <Button fx:id="handleEditFlight" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-pref-width: 150;" text="РЕДАКТИРОВАТЬ" />
+
+            <Button fx:id="handleCancelFlight" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-pref-width: 150;" text="ОТМЕНИТЬ РЕЙС" />
+
+            <Button fx:id="handleRefresh" prefHeight="40.0" prefWidth="180.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-pref-width: 150;" text="ОБНОВИТЬ" />
+        </HBox>
+    </VBox>
+
+    <!-- Статус бар -->
+    <Label layoutX="50" layoutY="750" style="-fx-font-size: 12px; -fx-text-fill: #005B96; -fx-font-style: italic;" text="Аэропорт: Международный аэропорт • Версия системы: 1.0 • Режим: Администратор" />
+</AnchorPane>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.courcach.corsewww.Controllers.Client.FlightSearchController">
+
+    <!-- Основной контент -->
+    <VBox alignment="CENTER" prefHeight="716.0" prefWidth="889.0" spacing="20" style="-fx-background-color: linear-gradient(to bottom, #E6F7FF, #B3E0FF); -fx-padding: 20;">
+
+        <!-- Заголовок -->
+        <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #005B96;" text="ПОИСК РЕЙСОВ">
+            <font>
+                <Font name="Arial" size="28.0" />
+            </font>
+        </Label>
+
+        <!-- Декоративная линия -->
+        <Line endX="300.0" startX="0.0" stroke="#005B96" strokeWidth="2.0" />
+
+        <!-- Форма поиска -->
+        <GridPane hgap="15" style="-fx-background-color: rgba(255,255,255,0.7); -fx-background-radius: 10; -fx-padding: 20;" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="120" />
+                <ColumnConstraints minWidth="250" />
+            </columnConstraints>
+
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #003366;" text="Откуда:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <ComboBox fx:id="departureComboBox" prefHeight="30.0" prefWidth="504.0" style="-fx-font-size: 14px; -fx-background-radius: 5;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #003366;" text="Куда:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <ComboBox fx:id="destinationComboBox" prefHeight="30.0" prefWidth="504.0" style="-fx-font-size: 14px; -fx-background-radius: 5;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #003366;" text="Дата вылета:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <DatePicker fx:id="departureDatePicker" prefHeight="30.0" prefWidth="250.0" style="-fx-font-size: 14px; -fx-background-radius: 5;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+        </GridPane>
+
+        <!-- Кнопки поиска и назад -->
+        <HBox alignment="CENTER" spacing="20">
+            <Button fx:id="handleSearchFlights" prefHeight="40" prefWidth="200" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;                            -fx-background-color: #005B96; -fx-background-radius: 5; -fx-padding: 10 20;" text="НАЙТИ РЕЙСЫ" />
+            <Button fx:id="handleBack" prefHeight="40" prefWidth="200" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;                            -fx-background-color: #7f8c8d; -fx-background-radius: 5; -fx-padding: 10 20;" text="НАЗАД" />
+        </HBox>
+
+        <!-- Таблица рейсов -->
+        <TableView fx:id="flightsTable" prefHeight="299.0" prefWidth="756.0" style="-fx-background-color: white; -fx-border-color: #005B96; -fx-border-width: 2; -fx-border-radius: 5;">
+            <columns>
+                <TableColumn fx:id="flightNumberColumn" prefWidth="90" text="РЕЙС" />
+                <TableColumn fx:id="departureColumn" prefWidth="150.0" text="ОТКУДА" />
+                <TableColumn fx:id="destinationColumn" prefWidth="150.0" text="КУДА" />
+                <TableColumn fx:id="departureTimeColumn" prefWidth="135.0" text="ВЫЛЕТ" />
+                <TableColumn fx:id="arrivalTimeColumn" prefWidth="135.0" text="ПРИЛЕТ" />
+                <TableColumn fx:id="priceColumn" prefWidth="84.0" text="СТОИМОСТЬ" />
+                <TableColumn fx:id="seatCountColumn" prefWidth="100.0" text="МЕСТА" /> <!-- Добавлено количество мест -->
+            </columns>
+        </TableView>
+
+
+        <!-- Кнопка заказать билет -->
+        <Button fx:id="handleBookTicket" prefHeight="40" prefWidth="200" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;                        -fx-background-color: #27ae60; -fx-background-radius: 5; -fx-padding: 10 20;" text="ЗАКАЗАТЬ БИЛЕТ" />
+
+        <!-- Декоративный элемент внизу -->
+        <Label style="-fx-font-size: 12px; -fx-text-fill: #005B96; -fx-font-style: italic; -fx-padding: 10 0 0 0;" text="Аэропорт: Международный аэропорт • Версия системы: 1.0" />
+    </VBox>
+
+    <!-- Панель уведомлений -->
+    <VBox fx:id="notificationPane" alignment="TOP_RIGHT" managed="false" spacing="5" style="-fx-padding: 15;" visible="false">
+        <StackPane style="-fx-background-color: rgba(0,0,0,0.7); -fx-background-radius: 5; -fx-padding: 10;">
+            <Label fx:id="notificationLabel" maxWidth="300" style="-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;" wrapText="true" />
+        </StackPane>
+    </VBox>
+</StackPane>

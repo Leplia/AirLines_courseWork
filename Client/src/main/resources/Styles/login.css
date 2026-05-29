@@ -1,0 +1,92 @@
+/* Основные цвета авиационной тематики */
+.root {
+    -fx-primary-color: #003366;       /* Темно-синий - основной цвет */
+    -fx-secondary-color: #0077CC;     /* Голубой - акцентный цвет */
+    -fx-accent-color: #FF9900;        /* Оранжевый - цвет предупреждений */
+    -fx-light-color: #F5F5F5;         /* Светлый фон */
+    -fx-dark-color: #333333;          /* Текст */
+}
+
+/* Контейнер с логотипом аэропорта */
+.airport-logo-container {
+    -fx-background-color: -fx-primary-color;
+    -fx-alignment: center;
+}
+
+/* Правая часть с формой */
+.airport-right-container {
+    -fx-background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Контейнер вкладок */
+.airport-tab-container {
+    -fx-background-color: -fx-primary-color;
+}
+
+/* Кнопки вкладок */
+.airport-tab-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-family: "Arial";
+    -fx-font-weight: bold;
+    -fx-border-width: 0 0 3px 0;
+    -fx-border-color: transparent;
+}
+
+.airport-tab-button.active {
+    -fx-border-color: -fx-accent-color;
+}
+
+/* Контейнер формы */
+.airport-form-container {
+    -fx-background-color: transparent;
+    -fx-padding: 20px;
+}
+
+/* Поля ввода */
+.airport-input-field {
+    -fx-background-color: white;
+    -fx-border-color: -fx-primary-color;
+    -fx-border-radius: 3px;
+    -fx-font-family: "Arial";
+}
+
+/* Кнопка входа */
+.airport-submit-button {
+    -fx-background-color: -fx-primary-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-family: "Arial";
+    -fx-background-radius: 5px;
+}
+
+.airport-submit-button:hover {
+    -fx-background-color: -fx-secondary-color;
+}
+
+/* Уведомления */
+.airport-notification {
+    -fx-background-color: -fx-accent-color;
+    -fx-background-radius: 5px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 2);
+}
+.airport-tab-button {
+    -fx-background-color: #0077CC;
+    -fx-text-fill: white;
+    -fx-font-family: "Arial";
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 4, 0.5, 0, 1);
+    -fx-border-color: transparent;
+}
+
+.airport-tab-button:hover {
+    -fx-background-color: #3399FF;
+}
+
+.airport-tab-button.active {
+    -fx-background-color: #005FA3;
+}
+

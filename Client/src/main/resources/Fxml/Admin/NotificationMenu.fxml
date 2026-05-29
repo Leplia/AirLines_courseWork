@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #E6F7FF, #B3E0FF);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.courcach.corsewww.Controllers.Admin.NotificationMenuController">
+
+    <!-- Верхняя панель -->
+    <Rectangle fill="linear-gradient(to right, #005B96, #003366)" height="60" layoutX="0" layoutY="0" width="800" />
+
+    <!-- Кнопка назад -->
+    <Button fx:id="handleBackButton" layoutX="20" layoutY="10" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" text="◀ НАЗАД" />
+
+    <!-- Заголовок -->
+    <Label layoutX="235.0" layoutY="15.0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;" text="УПРАВЛЕНИЕ УВЕДОМЛЕНИЯМИ" />
+
+    <!-- Основной контент -->
+    <VBox alignment="TOP_CENTER" layoutX="50" layoutY="80" spacing="20">
+        <Label style="-fx-font-size: 16px; -fx-text-fill: #005B96; -fx-font-weight: bold;" text="Текст уведомления:" />
+
+        <!-- Текстовая область для уведомления -->
+        <TextArea fx:id="notificationTextArea" prefHeight="350.0" prefWidth="700" style="-fx-font-size: 14px; -fx-border-color: #005B96; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 10;" wrapText="true" />
+
+        <!-- Панель кнопок -->
+        <HBox alignment="CENTER" spacing="30">
+            <Button fx:id="saveButton" mnemonicParsing="false" prefHeight="40" prefWidth="150" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="СОХРАНИТЬ">
+            </Button>
+
+            <Button fx:id="clearButton" mnemonicParsing="false" prefHeight="40" prefWidth="150" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="ОЧИСТИТЬ">
+            </Button>
+        </HBox>
+    </VBox>
+
+    <!-- Статус бар -->
+    <Label layoutX="20" layoutY="560" style="-fx-font-size: 12px; -fx-text-fill: #005B96; -fx-font-style: italic;" text="Аэропорт: Международный аэропорт • Версия системы: 1.0 • Режим: Администратор" />
+</AnchorPane>

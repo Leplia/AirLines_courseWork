@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="542.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #E6F7FF, #B3E0FF);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.courcach.corsewww.Controllers.Client.MainUserMenuController">
+
+    <!-- Заголовок с авиационной стилистикой -->
+    <Label layoutX="250.0" layoutY="30.0" style="-fx-text-fill: #005B96;">
+        <font>
+            <Font name="Arial Bold" size="24.0" />
+        </font>
+        <text>Airport Passenger Portal</text>
+    </Label>
+
+    <!-- Основные кнопки меню -->
+    <Button fx:id="handleTickets" layoutX="300.0" layoutY="100.0" prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: #005B96; -fx-background-radius: 5; -fx-border-color: #003366; -fx-border-radius: 5; -fx-border-width: 2;" textFill="WHITE">
+        <text>
+            <Font name="Arial Bold" size="14.0" />
+        </text>
+        <text>Мои билеты</text>
+    </Button>
+
+    <Button fx:id="handleFlights" layoutX="300.0" layoutY="170.0" prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: #005B96; -fx-background-radius: 5; -fx-border-color: #003366; -fx-border-radius: 5; -fx-border-width: 2;" textFill="WHITE">
+        <text>
+            <Font name="Arial Bold" size="14.0" />
+        </text>
+        <text>Расписание рейсов</text>
+    </Button>
+
+    <Button fx:id="handleBaggageTracking" disable="true" layoutX="300.0" layoutY="403.0" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: #005B96; -fx-background-radius: 5; -fx-border-color: #003366; -fx-border-radius: 5; -fx-border-width: 2;" textFill="WHITE">
+        <text>
+            <Font name="Arial Bold" size="14.0" />
+        </text>
+        <text>Baggage Tracking</text>
+    </Button>
+
+    <Button fx:id="handleRestaurantMenu" layoutX="300.0" layoutY="239.0" prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: #005B96; -fx-background-radius: 5; -fx-border-color: #003366; -fx-border-radius: 5; -fx-border-width: 2;" textFill="WHITE">
+        <text>
+            <Font name="Arial Bold" size="14.0" />
+        </text>
+        <text>Кухня аэропорта</text>
+    </Button>
+
+    <Button fx:id="handleAirportMapView" layoutX="300.0" layoutY="309.0" prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: #005B96; -fx-background-radius: 5; -fx-border-color: #003366; -fx-border-radius: 5; -fx-border-width: 2;" textFill="WHITE">
+        <text>
+            <Font name="Arial Bold" size="14.0" />
+        </text>
+        <text>Карта аэропорта</text>
+    </Button>
+
+    <!-- Кнопка профиля -->
+    <Button fx:id="handleProfile" layoutX="650.0" layoutY="30.0" prefHeight="40.0" prefWidth="120.0" style="-fx-background-color: #003366; -fx-background-radius: 20; -fx-border-color: #005B96; -fx-border-radius: 20; -fx-border-width: 2;" textFill="WHITE">
+        <text>
+            <Font name="Arial Bold" size="12.0" />
+        </text>
+        <text>Мой профиль</text>
+    </Button>
+
+    <!-- Декоративные элементы -->
+    <Label layoutX="286.0" layoutY="497.0" style="-fx-text-fill: #005B96; -fx-font-style: italic;">
+        <font>
+            <Font name="Arial" size="16.0" />
+        </font>
+        <text>Welcome to International Airport</text>
+    </Label>
+
+</AnchorPane>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #E6F7FF, #B3E0FF);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.courcach.corsewww.Controllers.Client.TicketsMenuController">
+
+    <!-- Декоративная верхняя панель -->
+    <Rectangle fill="linear-gradient(to right, #005B96, #003366)" height="70" layoutX="0" layoutY="0" width="882.0" />
+
+    <!-- Заголовок страницы -->
+    <Label layoutX="50" layoutY="20" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;" text="УПРАВЛЕНИЕ БИЛЕТАМИ">
+        <font>
+            <Font name="Arial" size="24.0" />
+        </font>
+    </Label>
+
+    <!-- Иконка самолета (символ) -->
+    <Label layoutX="810.0" layoutY="8.0" style="-fx-font-size: 36px; -fx-text-fill: white;" text="✈" />
+
+    <!-- Таблица с билетами -->
+    <TableView fx:id="ticketsTable" layoutX="50" layoutY="90" prefHeight="400" prefWidth="786.0" style="-fx-background-color: white; -fx-border-color: #005B96; -fx-border-width: 2;">
+        <columns>
+            <TableColumn fx:id="ticketIdColumn" prefWidth="80.00000762939453" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;">
+                <graphic>
+                    <Label style="-fx-text-fill: #005B96; -fx-font-weight: bold;" text="ID" />
+                </graphic>
+            </TableColumn>
+            <TableColumn fx:id="passengerNameColumn" prefWidth="190.40005493164062" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;">
+                <graphic>
+                    <Label style="-fx-text-fill: #005B96; -fx-font-weight: bold;" text="ПАССАЖИР" />
+                </graphic>
+            </TableColumn>
+            <TableColumn fx:id="flightIDColumn" prefWidth="87.20001220703125" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;">
+                <graphic>
+                    <Label style="-fx-text-fill: #005B96; -fx-font-weight: bold;" text="РЕЙС ID" />
+                </graphic>
+            </TableColumn>
+            <TableColumn fx:id="flightColumn" prefWidth="190.39999389648438" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;">
+                <graphic>
+                    <Label style="-fx-text-fill: #005B96; -fx-font-weight: bold;" text="РЕЙС" />
+                </graphic>
+            </TableColumn>
+         <TableColumn fx:id="timeColumn" prefWidth="142.39996337890625" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;">
+            <graphic>
+               <Label style="-fx-text-fill: #005B96; -fx-font-weight: bold;" text="ВРЕМЯ ОТПРАВЛЕНИЯ" />
+            </graphic>
+         </TableColumn>
+         <TableColumn fx:id="seatColumn" maxWidth="130.0" prefWidth="94.39990234375" style="-fx-font-weight: bold; -fx-background-color: #E6F7FF;">
+            <graphic>
+               <Label style="-fx-text-fill: #005B96; -fx-font-weight: bold;" text="МЕСТО" />
+            </graphic>
+         </TableColumn>
+        </columns>
+    </TableView>
+
+    <!-- Кнопки управления -->
+    <HBox alignment="CENTER" layoutX="50.0" layoutY="500.0" prefHeight="40.0" prefWidth="786.0" spacing="40">
+        <Button fx:id="handleAddTicket" prefHeight="40" prefWidth="150" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5;" text="ДОБАВИТЬ" />
+
+        <Button fx:id="handleDeleteTicket" prefHeight="40" prefWidth="150" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5;" text="ВОЗВРАТ" />
+
+        <Button fx:id="handleRefreshTickets" prefHeight="40" prefWidth="150" style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5;" text="ОБНОВИТЬ" />
+   
+        <Button fx:id="handleBack" prefHeight="40" prefWidth="150.0" style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5;" text="НАЗАД" />
+    </HBox>
+
+    <!-- Статус бар -->
+    <Label layoutX="50" layoutY="560" style="-fx-font-size: 12px; -fx-text-fill: #005B96; -fx-font-style: italic;" text="Аэропорт: Международный аэропорт • Версия системы: 1.0" />
+
+</AnchorPane>

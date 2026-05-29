@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.courcach.corsewww.Controllers.Client.AirportMapController">
+
+    <!-- Основной контент -->
+    <VBox alignment="CENTER" prefHeight="716.0" prefWidth="889.0" spacing="20" style="-fx-background-color: linear-gradient(to bottom, #E6F7FF, #B3E0FF); -fx-padding: 20;">
+
+        <!-- Заголовок -->
+        <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #005B96;" text="КАРТА АЭРОПОРТА">
+            <font>
+                <Font name="Arial" size="28.0" />
+            </font>
+        </Label>
+
+        <!-- Декоративная линия -->
+        <Line endX="300.0" startX="0.0" stroke="#005B96" strokeWidth="2.0" />
+
+        <!-- Основная карта -->
+        <AnchorPane fx:id="mapPane" prefHeight="258.0" prefWidth="861.0" style="-fx-background-color: white; -fx-border-color: #005B96; -fx-border-width: 2; -fx-border-radius: 5;">
+
+            <!-- Фон карты -->
+            <ImageView fitHeight="365.0" fitWidth="850.0" layoutX="5.0" layoutY="1.0" preserveRatio="true">
+                <Image url="@../../Images/airport_map.jpg" />
+            </ImageView>
+
+            <!-- Интерактивные элементы -->
+            <Circle fx:id="terminal1" centerX="150.0" centerY="200.0" fill="#27ae60" layoutX="239.0" layoutY="-95.0" onMouseClicked="#handleTerminalClick" radius="15.0" stroke="#005B96" strokeType="INSIDE" />
+            <Label layoutX="382.0" layoutY="57.0" text="Терминал 1" textFill="#00588f00" />
+
+            <Circle fx:id="terminal2" centerX="400.0" centerY="300.0" fill="#27ae60" layoutX="315.0" layoutY="-202.0" onMouseClicked="#handleTerminalClick" radius="15.0" stroke="#005B96" strokeType="INSIDE" />
+            <Label layoutX="708.0" layoutY="48.0" text="Терминал 2" textFill="#00588f00" />
+
+            <Circle fx:id="security" centerX="300.0" centerY="150.0" fill="#e74c3c" layoutX="-126.0" layoutY="-37.0" onMouseClicked="#handleSecurityClick" radius="15.0" stroke="#005B96" strokeType="INSIDE" />
+            <Label layoutX="174.0" layoutY="57.0" text="Контроль" textFill="#00588f00" />
+
+            <Line endX="715.2000732421875" endY="96.79998779296875" startX="390.3999938964844" startY="106.39999389648438" stroke="#005B96" strokeWidth="2.0" />
+        </AnchorPane>
+
+        <!-- Панель информации -->
+        <VBox fx:id="infoPanel" alignment="CENTER" prefHeight="146.0" prefWidth="861.0" style="-fx-background-color: rgba(255,255,255,0.8); -fx-background-radius: 10; -fx-padding: 15;">
+            <Label fx:id="locationInfo" style="-fx-font-weight: bold; -fx-text-fill: #003366;" text="Выберите точку на карте для получения информации" />
+            <Label fx:id="locationDescription" maxWidth="739.0" prefHeight="42.0" prefWidth="739.0" wrapText="true" />
+        </VBox>
+
+        <!-- Кнопка назад -->
+        <HBox alignment="CENTER">
+            <Button fx:id="handleBack" prefHeight="40" prefWidth="200" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;                            -fx-background-color: #7f8c8d; -fx-background-radius: 5; -fx-padding: 10 20;" text="НАЗАД" />
+        </HBox>
+
+        <!-- Декоративный элемент внизу -->
+        <Label style="-fx-font-size: 12px; -fx-text-fill: #005B96; -fx-font-style: italic; -fx-padding: 10 0 0 0;" text="Аэропорт: Международный аэропорт • Версия системы: 1.0" />
+    </VBox>
+</StackPane>
